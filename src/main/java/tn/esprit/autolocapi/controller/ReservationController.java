@@ -11,13 +11,25 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autolocapi.domain.Reservation;
+import tn.esprit.autolocapi.dto.ReservationResponseDto;
 import tn.esprit.autolocapi.service.IReservationService;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/reservations")
+@RequestMapping({"/reservations", "/api/reservations"})
 public class ReservationController {
     private final IReservationService reservationService;
+
+    @GetMapping
+    public List<ReservationResponseDto> getAllReservationDtos() {
+        return reservationService.getAllReservationDtos();
+    }
+
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponseDto> getReservationDtosByClientId(
+            @PathVariable Long idClient) {
+        return reservationService.getReservationDtosByClientId(idClient);
+    }
 
     @PostMapping("/ajouter")
     public Reservation ajouterReservation(@RequestBody Reservation reservation) {

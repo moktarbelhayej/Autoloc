@@ -9,4 +9,6 @@ public interface IEmployeService {
     Employe getEmployeById(Long idEmploye);
     List<Employe> getAllEmployes();
     void supprimerEmploye(Long idEmploye);
+    Employe desaffecterEmploye(Long idEmploye);
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }

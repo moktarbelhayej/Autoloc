@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -33,6 +34,7 @@ public class Agence {
     private String telephone;
 
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private List<Employe> employes = new ArrayList<>();
     
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})

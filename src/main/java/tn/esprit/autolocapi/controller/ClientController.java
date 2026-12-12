@@ -2,22 +2,35 @@ package tn.esprit.autolocapi.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autolocapi.domain.Client;
+import tn.esprit.autolocapi.dto.ClientRequestDto;
+import tn.esprit.autolocapi.dto.ClientResponseDto;
 import tn.esprit.autolocapi.service.IClientService;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/clients")
+@RequestMapping({"/clients", "/api/clients"})
 public class ClientController {
     private final IClientService clientService;
+
+    @PostMapping
+    public ClientResponseDto creerClient(@Valid @RequestBody ClientRequestDto requestDto) {
+        return clientService.ajouterClient(requestDto);
+    }
+
+    @GetMapping("/{idClient}")
+    public ClientResponseDto getClientDtoById(@PathVariable Long idClient) {
+        return clientService.getClientResponseById(idClient);
+    }
 
     @PostMapping("/ajouter")
     public Client ajouterClient(@RequestBody Client client) {
